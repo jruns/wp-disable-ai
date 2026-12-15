@@ -59,6 +59,9 @@ If you also want to make a few less database queries and only configure plugin s
 * New: Add support for Jetpack - Disable Jetpack AI, and remove related menus and features.
 * New: Elementor - Hide Angie button and Custom Widget panel from Elementor Editor.
 
+= 1.0.1 =
+* Fixed: Add Core utilities that were missing in 1.0.0. Disabling AI in WordPress Core and hiding the Connectors page will now work.
+
 = 1.0.0 =
 * New: Elementor - Disable Elementor MCP feature and remove related admin menus.
 * New: Add option to hide WP Core Connectors page from the Settings menu.
