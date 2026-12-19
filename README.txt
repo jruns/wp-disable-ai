@@ -3,7 +3,7 @@ Contributors: jruns
 Tags: ai, disable ai, disable-ai, sustainability, turn off
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -22,6 +22,7 @@ This plugin currently supports disabling AI features and notifications in:
 
 * All in One SEO
 * Elementor
+* Enable Media Replace
 * Jetpack
 * Rank Math SEO
 * WPForms Lite
@@ -49,11 +50,15 @@ Because AI can have negative impacts on people and the planet. And because AI sh
 
 = How can I configure plugin settings from my wp-config.php file? =
 
-There is a Settings page for the plugin in your wp-admin. But you can also disable AI in specific plugins by setting their related constants to true in your wp-config.php file. Ex: DISAI_PLUGIN_AIOSEO, DISAI_PLUGIN_ELEMENTOR, DISAI_PLUGIN_RANKMATH
+There is a Settings page for the plugin in your wp-admin. But you can also disable AI in specific plugins by setting their related constants to true in your wp-config.php file. Ex: DISAI_PLUGIN_AIOSEO, DISAI_PLUGIN_ELEMENTOR, DISAI_PLUGIN_ENABLE_MEDIA_REPLACE, DISAI_PLUGIN_RANKMATH
 
 If you also want to make a few less database queries and only configure plugin settings from wp-config.php, you can set the DISAI_ENABLE_WPCONFIG_MODE constant to true in your wp-config.php file.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: Add support for Enable Media Replace - 
+* Updated: Modify how utilities are loaded to be a little faster.
 
 = 1.1.0 = 
 * New: Add support for Jetpack - Disable Jetpack AI, and remove related menus and features.
