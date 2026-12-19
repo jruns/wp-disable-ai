@@ -80,7 +80,7 @@ class DisableAI {
 		if ( defined( 'DISAI_VERSION' ) ) {
 			$this->version = DISAI_VERSION;
 		} else {
-			$this->version = '1.1.0';
+			$this->version = '1.2.0';
 		}
 		$this->plugin_name = 'disable-ai';
 
@@ -179,30 +179,36 @@ class DisableAI {
 	 * Load enabled utilities
 	 */
 	private function load_utilities() {
+		$avail_utilities = array(
+			'Core_Disable_Ai',
+			'Core_Hide_Connectors_Page',
+			'Plugin_Aioseo',
+			'Plugin_Elementor',
+			'Plugin_Enable_Media_Replace',
+			'Plugin_Jetpack',
+			'Plugin_RankMath',
+			'Plugin_Wpforms',
+			'Plugin_Yoast'
+		);
+
 		$utilities_dir = dirname( __FILE__ ) . '/utilities/';
 		$this->load_settings();
 
-		if ( is_dir( $utilities_dir ) ) {
-			if ( $dh = opendir( $utilities_dir ) ) {
-				while ( ( $file = readdir( $dh ) ) !== false ) {
-					if ( $file == '.' || $file == '..' ) {
-						continue;
-					}
+		foreach( $avail_utilities as $util_class ) {
+			$className = 'DISAI_' . $util_class;
 
-					$className = 'DISAI_' . str_replace( array( 'class-', '-', '.php'), array( '', ' ', ''), $file );
-					$className = str_replace( ' ', '_', ucwords( $className ) );
+			if ( $this->utility_is_active( $className ) ) {
+				$file = 'class-' . str_replace( '_', '-', strtolower( $util_class ) ) . '.php';
 
-					if ( $this->utility_is_active( $className ) ) {
-						include_once( $utilities_dir . $file );
+				include_once( $utilities_dir . $file );
 
-						// Activate on after_setup_theme so we can access filters
-						add_action( 'after_setup_theme', function() use ( $utilities_dir, $file, $className ) {
-							$utility = new $className;
-							$utility->run();
-						}, 1 );
-					}
+				if ( class_exists( $className ) ) {
+					// Activate on after_setup_theme so we can access filters
+					add_action( 'after_setup_theme', function() use ( $utilities_dir, $file, $className ) {
+						$utility = new $className;
+						$utility->run();
+					}, 1 );
 				}
-				closedir( $dh );
 			}
 		}
 	}

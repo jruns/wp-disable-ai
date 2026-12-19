@@ -56,6 +56,14 @@ disai_output_admin_option( $args, $disai_settings, $disai_wpconfig_mode );
 
 $args = array(
     'type'              => 'plugin',
+    'name'              => 'enable_media_replace',
+    'heading'           => 'Enable Media Replace',
+    'description'       => 'Disable Enable Media Replace\'s AI features: Remove background, Upscale image, and Bulk Enhance.'
+);
+disai_output_admin_option( $args, $disai_settings, $disai_wpconfig_mode );
+
+$args = array(
+    'type'              => 'plugin',
     'name'              => 'jetpack',
     'heading'           => 'Jetpack',
     'description'       => 'Disable Jetpack\'s AI features.'
