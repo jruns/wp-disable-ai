@@ -200,13 +200,15 @@ class DisableAI {
 			if ( $this->utility_is_active( $className ) ) {
 				$file = 'class-' . str_replace( '_', '-', strtolower( $util_class ) ) . '.php';
 
-				include_once( $utilities_dir . $file );
+				if ( file_exists( $utilities_dir . $file ) ) {
+					include_once( $utilities_dir . $file );
 
-				// Activate on after_setup_theme so we can access filters
-				add_action( 'after_setup_theme', function() use ( $utilities_dir, $file, $className ) {
-					$utility = new $className;
-					$utility->run();
-				}, 1 );
+					// Activate on after_setup_theme so we can access filters
+					add_action( 'after_setup_theme', function() use ( $utilities_dir, $file, $className ) {
+						$utility = new $className;
+						$utility->run();
+					}, 1 );
+				}
 			}
 		}
 	}
