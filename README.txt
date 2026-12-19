@@ -57,7 +57,7 @@ If you also want to make a few less database queries and only configure plugin s
 == Changelog ==
 
 = 1.2.0 =
-* New: Add support for Enable Media Replace - 
+* New: Add support for Enable Media Replace - Disable AI features: Remove background, Upscale image, and Bulk Enhance.
 * Updated: Modify how utilities are loaded to be a little faster.
 
 = 1.1.0 = 
