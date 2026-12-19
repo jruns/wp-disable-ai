@@ -200,9 +200,9 @@ class DisableAI {
 			if ( $this->utility_is_active( $className ) ) {
 				$file = 'class-' . str_replace( '_', '-', strtolower( $util_class ) ) . '.php';
 
-				if ( file_exists( $utilities_dir . $file ) ) {
-					include_once( $utilities_dir . $file );
+				include_once( $utilities_dir . $file );
 
+				if ( class_exists( $className ) ) {
 					// Activate on after_setup_theme so we can access filters
 					add_action( 'after_setup_theme', function() use ( $utilities_dir, $file, $className ) {
 						$utility = new $className;
